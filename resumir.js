@@ -8,7 +8,10 @@ const lim = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
 const g = {};
 for (const f of fs.readdirSync('dias').filter(f => f.slice(0, 10) >= lim)) {
   const dia = JSON.parse(fs.readFileSync('dias/' + f, 'utf8'));
-  for (const [k, [ult, , canc]] of Object.entries(dia)) {
+  for (const [k, v] of Object.entries(dia)) {
+    if (!mapa[k]) continue;                                      // _lluvia y otros apuntes
+    const [ult, , canc] = v;
+    if (!mapa[k]) continue;                                      // _lluvia y otros apuntes
     const [l, s, h, bus] = mapa[k]; if (bus) continue;           // los buses de Renfe (R3 por carretera) no cuentan
     for (const key of [`${l}|${s}|${franja(h)}`, `${l}|${s}`, l]) {
       const x = g[key] || (g[key] = { n: 0, sum: 0, canc: 0, tarde: 0 });

@@ -18,6 +18,12 @@ const clave = id => id.replace(/^\d+[A-Z]/, '');
     const a = dia[k] || [0, 0, 0, 0];
     dia[k] = [r ?? a[0], Math.max(a[1], r ?? 0), a[2] || canc, ahora]; n++;
   }
+  // lluvia de ahora en la zona (mm en la última hora), para saber luego cuánto empeora la Renfe cuando llueve
+  try {
+    const w = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=41.5&longitude=2.25&current=precipitation&timezone=Europe%2FMadrid')).json();
+    const h = w.current.time.slice(11, 13); dia._lluvia = dia._lluvia || {};
+    dia._lluvia[h] = Math.max(dia._lluvia[h] || 0, w.current.precipitation);
+  } catch (e) { }
   fs.writeFileSync(f, JSON.stringify(dia));
   console.log(hoy, 'trenes nuestros en el directo:', n, 'en el día:', Object.keys(dia).length);
 })();
