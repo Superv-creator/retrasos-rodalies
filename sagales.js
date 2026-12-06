@@ -1,6 +1,7 @@
 // Cada 10 minutos: retraso de los buses de Sagalés de nuestras líneas, medido en una parada por línea y sentido
 // (al ir, al entrar en Barcelona; al volver, la última cerca de Montornès). Guarda en dias_bus/AAAA-MM-DD.json
-// { 'línea|sentido|viaje': [retraso en s, hora prevista en la parada (HH:MM), parada] }
+// { 'línea|sentido|viaje': [retraso en s, hora prevista en la parada (HH:MM), parada, vehículo] }
+// El vehículo sirve para comprobar si el bus que llega a Clot es el mismo que hace la vuelta siguiente.
 const fs = require('fs');
 const MIDE = {"320|ida":"2352","320|vuelta":"332","332|ida":"113","332|vuelta":"5645","400|ida":"113","400|vuelta":"8939","500|ida":"5562","500|vuelta":"5537","501|ida":"113","501|vuelta":"5605","502|ida":"113","502|vuelta":"8939","E19|ida":"3119","E19|vuelta":"1977","N71|ida":"114","N71|vuelta":"2575","N72|ida":"114","N72|vuelta":"5605","e21|ida":"114","e21|vuelta":"2863","e26|ida":"114","e26|vuelta":"6050","e7|ida":"114","e7|vuelta":"2576"};
 // número interno de Sagalés -> nombre de la línea
@@ -26,7 +27,7 @@ const pad = n => String(n).padStart(2, '0');
         const a = st.arrival || st.departure || {}, del = Number(a.delay), t = Number(a.time); if (isNaN(del) || !t) continue;
         const falta = (t - Date.now()) / 60000; if (falta < -3 || falta > 20) continue;   // solo si está llegando a la parada: retraso casi definitivo
         const prev = new Date(new Date(t - del * 1000).toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
-        dia[`${sent}|${m[3]}`] = [del, `${pad(prev.getHours())}:${pad(prev.getMinutes())}`, parada]; n++;
+        dia[`${sent}|${m[3]}`] = [del, `${pad(prev.getHours())}:${pad(prev.getMinutes())}`, parada, e.id || '']; n++;   // e.id = número del vehículo
       } catch (e) { }
     }
   }
