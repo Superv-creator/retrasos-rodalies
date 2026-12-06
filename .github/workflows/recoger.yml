@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node recoger.js && node resumir.js
+      - run: node recoger.js; node sagales.js; node resumir.js
       - run: |
           git config user.name "recogida"
           git config user.email "recogida@users.noreply.github.com"

@@ -4,3 +4,5 @@ y calcula resumen.json: retraso medio y % suprimidos de los últimos 30 días po
 mapa.json sale de los horarios de la app; hay que regenerarlo cuando se actualicen los horarios de Renfe.
 
 horarios.yml: cada día descarga los horarios de Renfe y genera trenes.json, que la app descarga para no quedarse sin trenes.
+
+sagales.js: retrasos de los buses de Sagalés (una parada por línea y sentido), en dias_bus/.

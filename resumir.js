@@ -20,6 +20,17 @@ for (const f of fs.readdirSync('dias').filter(f => f.slice(0, 10) >= lim)) {
     }
   }
 }
+// buses de Sagalés (dias_bus/, de sagales.js): retraso al llegar a la parada de medida
+if (fs.existsSync('dias_bus')) for (const f of fs.readdirSync('dias_bus').filter(f => f.slice(0, 10) >= lim)) {
+  const dia = JSON.parse(fs.readFileSync('dias_bus/' + f, 'utf8'));
+  for (const [k, [del, hora]] of Object.entries(dia)) {
+    const [l, s] = k.split('|'), fr = franja(+hora.slice(0, 2));
+    for (const key of [`bus|${l}|${s}|${fr}`, `bus|${l}|${s}`, `bus|${l}`]) {
+      const x = g[key] || (g[key] = { n: 0, sum: 0, canc: 0, tarde: 0 });
+      x.n++; x.sum += Math.max(0, del) / 60; if (del >= 300) x.tarde++;
+    }
+  }
+}
 const res = { hecho: new Date().toISOString(), dias: fs.readdirSync('dias').filter(f => f.slice(0, 10) >= lim).length, g: {} };
 for (const [k, x] of Object.entries(g)) {
   const ok = x.n - x.canc;
