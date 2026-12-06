@@ -1,0 +1,24 @@
+name: horarios de Renfe
+on:
+  schedule:
+    - cron: '15 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: subir
+jobs:
+  horarios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: descargar el GTFS de Renfe
+        run: |
+          curl -sSL --retry 3 -A "Mozilla/5.0" -o /tmp/renfe.zip https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip
+          mkdir -p /tmp/gtfs && unzip -oq /tmp/renfe.zip -d /tmp/gtfs
+      - run: python3 trenes.py /tmp/gtfs
+      - run: |
+          git config user.name "recogida"
+          git config user.email "recogida@users.noreply.github.com"
+          git add trenes.json mapa.json
+          git diff --cached --quiet || (git commit -m "horarios de Renfe $(date -u +%F)" -q && git pull -q --rebase && git push -q)
