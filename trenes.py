@@ -9,9 +9,9 @@ def rd(f):
 MONT = '79007'
 # estaciones del Vallès donde se puede subir (ida) o bajar (vuelta):
 # R2 / R2 Nord / R11: Montmeló, Mollet-Sant Fost, La Llagosta, Montcada i Reixac, Granollers Centre, Les Franqueses-Granollers Nord, Cardedeu, Llinars
-# R3: Mollet-Santa Rosa, Granollers-Canovelles, Les Franqueses del Vallès, Montcada-Ripollet
+# R3: Mollet-Santa Rosa, Parets del Vallès, Granollers-Canovelles, Les Franqueses del Vallès, Montcada-Ripollet
 # R4 / R7 (y R3): Montcada i Reixac-Manresa, Montcada i Reixac-Santa Maria, Montcada-Bifurcació
-VALLES = ['79007', '79006', '79011', '79005', '79100', '79109', '79101', '79102',
+VALLES = ['79007', '77005', '79006', '79011', '79005', '79100', '79109', '79101', '79102',
           '77004', '77006', '77100', '77002', '78708', '78707', '78800']
 # estaciones de Barcelona (y del Prat/aeropuerto) donde se puede bajar o subir
 BCN = ['79004', '79009', '71802', '71801', '71708', '71707', '72400',
